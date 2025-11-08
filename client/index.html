@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Collaborative Canvas (Vanilla)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <div class="group">
+      <label>Room</label>
+      <input id="room" value="demo" />
+      <button id="join">Join</button>
+    </div>
+    <div class="group">
+      <button id="tool-pen" class="btn">✏️ Pen</button>
+      <button id="tool-eraser" class="btn">🧽 Eraser</button>
+      <input id="color" type="color" value="#111111" />
+      <input id="size" type="range" min="1" max="48" value="4" />
+      <span id="sizeLabel" class="pill">4px</span>
+    </div>
+    <div class="group">
+      <button id="undo" class="btn">↶ Undo</button>
+      <button id="redo" class="btn">↷ Redo</button>
+      <button id="clear" class="btn">🗑 Clear</button>
+      <button id="export" class="btn">⬇️ Export PNG</button>
+    </div>
+    <div class="group right">
+      <span class="me" id="me"></span>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar">
+      <h3>Online</h3>
+      <ul id="users"></ul>
+      <div class="metrics"><div>FPS: <span id="fps">0</span></div><div>RTT: <span id="rtt">-</span> ms</div></div>
+    </aside>
+    <section class="stage">
+      <div class="canvas-wrap">
+        <canvas id="board"></canvas>
+        <div id="cursors"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
